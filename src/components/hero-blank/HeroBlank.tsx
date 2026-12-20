@@ -1,4 +1,4 @@
-import { GradientOverlay } from '../landing-page-hero/styles';
+import { PatternOverlay } from '../landing-page-hero/styles';
 import React from 'react';
 import styled from 'styled-components';
 import breakpoint from 'styled-components-breakpoint';
@@ -17,9 +17,9 @@ const ContentWrapper = styled.div`
 export const HeroBlank = () => {
   return (
     <Container>
-      <GradientOverlay>
+      <PatternOverlay>
         <ContentWrapper />
-      </GradientOverlay>
+      </PatternOverlay>
     </Container>
   );
 };

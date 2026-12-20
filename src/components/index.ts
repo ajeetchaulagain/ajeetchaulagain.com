@@ -23,3 +23,5 @@ export * from './tag/Tag';
 export * from './comments/Comments';
 export * from './link/Link';
 export * from './table-of-contents/TableOfContents';
+export * from './section-heading/SectionHeading';
+export * from './tech-stack/TechStack';

@@ -1,6 +1,6 @@
 import { StyledGatsbyImage } from '../gatsby-image/StyledGatsbyImage';
 import styled from 'styled-components';
-import { p, mb, mt, mr } from 'styled-components-spacing';
+import { p, mb, mt, mr, ml } from 'styled-components-spacing';
 import breakpoint from 'styled-components-breakpoint';
 import { Heading } from '../heading/Heading';
 
@@ -8,19 +8,51 @@ export const StyledHeading = styled(Heading)`
   ${mb(2)};
 `;
 
+export const ArrowWrapper = styled.span`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1px solid ${({ theme }) => theme.colors.cardBorder};
+  color: ${({ theme }) => theme.colors.brandPrimary};
+  align-self: center;
+  ${ml(4)};
+  transition:
+    transform ${({ theme }) => theme.transitions.base},
+    background-color ${({ theme }) => theme.transitions.base},
+    color ${({ theme }) => theme.transitions.base};
+  ${breakpoint('xs', 'md')`
+    display: none;
+  `}
+`;
+
 export const Container = styled.div`
   background-color: ${({ theme }) => theme.colors.tertiaryBackground};
   border: 1px solid ${({ theme }) => theme.colors.cardBorder};
-  border-radius: ${({ theme }) => theme.borderRadius.base};
+  border-radius: ${({ theme }) => theme.borderRadius.medium};
   ${p(5)};
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+  transition:
+    transform ${({ theme }) => theme.transitions.base},
+    box-shadow ${({ theme }) => theme.transitions.base},
+    border-color ${({ theme }) => theme.transitions.base};
   &:hover {
-    box-shadow: 0 30px 60px rgba(46, 11, 68, 0.12);
-    transition: box-shadow 0.5s ease, border 0.3s ease;
+    transform: translateY(-3px);
+    box-shadow: ${({ theme }) => theme.shadows.cardHover};
+    border-color: ${({ theme }) => theme.colors.brandPrimary};
     ${StyledHeading} {
       text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    ${ArrowWrapper} {
+      transform: translateX(4px) rotate(-45deg);
+      background-color: ${({ theme }) => theme.colors.brandPrimary};
+      color: ${({ theme }) => theme.colors.primaryBackground};
     }
   }
   ${breakpoint('xs', 'lg')`

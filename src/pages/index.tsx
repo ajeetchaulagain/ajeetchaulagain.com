@@ -1,5 +1,4 @@
 import React from 'react';
-import { FaBook } from 'react-icons/fa';
 import styled from 'styled-components';
 import { mt } from 'styled-components-spacing';
 import {
@@ -9,13 +8,14 @@ import {
   SEO,
   ContentRenderer,
   ButtonLink,
-  Heading,
-  Paragraph,
   BlogPostCardList,
   HeadingProps,
   GetInTouchSection,
+  SectionHeading,
+  TechStack,
 } from 'components';
 import { useBlogPostList, useProjectList } from 'hooks';
+import { techStack } from 'data/techStack';
 import {
   BlogPostCardDecorator,
   ProjectCardDecorator,
@@ -65,10 +65,11 @@ const IndexPage = () => {
       <SEO />
       <LandingPageHero />
       <ContentRenderer>
-        <Heading level="h2" size="xlarge">
-          <FaBook /> From my blog
-        </Heading>
-        <Paragraph>See the recent on my article list</Paragraph>
+        <SectionHeading
+          eyebrow="01 — Writing"
+          title="Notes from the build"
+          description="Recent articles on TypeScript, Node.js, AWS and the tooling around them."
+        />
         <BlogPostCardList blogs={blogs} />
         <StyledButtonLink
           to="/blog"
@@ -79,10 +80,11 @@ const IndexPage = () => {
         />
       </ContentRenderer>
       <ContentRenderer>
-        <Heading level="h2" size="xlarge">
-          Projects
-        </Heading>
-        <Paragraph>Checkout some of my projects</Paragraph>
+        <SectionHeading
+          eyebrow="02 — Projects"
+          title="Things I've shipped in the open"
+          description="Side projects and experiments, each with its source on GitHub."
+        />
         <ProjectList projects={projects} />
         <StyledButtonLink
           to="/projects"
@@ -91,6 +93,15 @@ const IndexPage = () => {
           color="primary"
           size="large"
         />
+      </ContentRenderer>
+
+      <ContentRenderer>
+        <SectionHeading
+          eyebrow="03 — Stack"
+          title="Tools I reach for"
+          description="The languages, frameworks and platforms I use day to day."
+        />
+        <TechStack groups={techStack} />
       </ContentRenderer>
 
       <ContentRenderer>

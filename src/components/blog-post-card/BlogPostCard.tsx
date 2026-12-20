@@ -10,7 +10,9 @@ import {
   TextContentWrapper,
   DateAndTimeComponent,
   TagsWrapper,
+  ArrowWrapper,
 } from './styles';
+import { Icon } from '../icon/Icon';
 
 export const BlogPostCard = ({
   title,
@@ -46,6 +48,9 @@ export const BlogPostCard = ({
             </TagsWrapper>
           )}
         </TextContentWrapper>
+        <ArrowWrapper aria-hidden="true">
+          <Icon iconName="ArrowRight" />
+        </ArrowWrapper>
       </Container>
     </Link>
   );

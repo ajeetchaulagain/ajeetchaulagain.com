@@ -3,6 +3,7 @@ import GreyLogo from '../../images/logo-grey.svg';
 import WhiteLogo from '../../images/logo-white.svg';
 import {
   HeaderWrapper,
+  HeaderSurface,
   HeaderContent,
   LogoWrapper,
   LogoLink,
@@ -16,7 +17,6 @@ import {
 import { navItems } from './navItems';
 import { ThemeToggleSwitch } from '../theme-toggle-switch/ThemeToggleSwitch';
 import { Link } from '../link/Link';
-import { GradientOverlay } from '../landing-page-hero/styles';
 import { Icon } from '../icon/Icon';
 import { useSiteMetadata } from 'hooks';
 import { GlobalStateContext } from 'contexts/GlobalContextProvider';
@@ -27,7 +27,7 @@ export const Header = (): JSX.Element => {
   const { theme } = useContext(GlobalStateContext);
   return (
     <HeaderWrapper>
-      <GradientOverlay>
+      <HeaderSurface>
         <HeaderContent>
           <LogoWrapper>
             <LogoLink to="/">
@@ -43,7 +43,11 @@ export const Header = (): JSX.Element => {
           <NavMenuWrapper>
             <Nav>
               <HomeIconNavItem>
-                <Link to={homePageUrl} activeClassName="activeNavItem">
+                <Link
+                  to={homePageUrl}
+                  activeClassName="activeNavItem"
+                  aria-label="Home"
+                >
                   <Icon iconName="Home" />
                 </Link>
               </HomeIconNavItem>
@@ -64,7 +68,7 @@ export const Header = (): JSX.Element => {
             </Nav>
           </NavMenuWrapper>
         </HeaderContent>
-      </GradientOverlay>
+      </HeaderSurface>
     </HeaderWrapper>
   );
 };

@@ -1,21 +1,15 @@
 import React from 'react';
-import styled from 'styled-components';
-import { mb } from 'styled-components-spacing';
 import {
   MasterLayout,
   GetInTouchSection,
   SEO,
   BlogPostCardList,
   ContentRenderer,
-  Heading,
+  SectionHeading,
   HeroBlank,
 } from 'components';
 import { useBlogPostList } from 'hooks';
 import { BlogPostCardDecorator } from 'markdown-decorators';
-
-const StyledHeading = styled(Heading)`
-  ${mb(4)};
-`;
 
 const BlogPage = () => {
   const blogPostList = useBlogPostList();
@@ -29,7 +23,12 @@ const BlogPage = () => {
       />
       <HeroBlank />
       <ContentRenderer>
-        <StyledHeading>Articles & Tutorials</StyledHeading>
+        <SectionHeading
+          level="h1"
+          eyebrow="Writing"
+          title="Articles & Tutorials"
+          description="Write-ups on what I learn from side projects and professional work."
+        />
         <BlogPostCardList blogs={blogs} />
       </ContentRenderer>
       <ContentRenderer>

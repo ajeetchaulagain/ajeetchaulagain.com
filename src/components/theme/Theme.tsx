@@ -82,7 +82,18 @@ const themeCommonProperties = {
   borderRadius: {
     none: '0',
     base: '0.1875rem',
+    medium: '0.75rem',
+    large: '1.25rem',
     round: '99999em',
+  },
+  shadows: {
+    card: '0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06)',
+    cardHover: '0 2px 4px rgba(0, 0, 0, 0.06), 0 20px 48px rgba(0, 0, 0, 0.12)',
+    raised: '0 30px 80px rgba(0, 0, 0, 0.12)',
+  },
+  transitions: {
+    fast: '0.15s ease',
+    base: '0.3s cubic-bezier(0.2, 0.7, 0.2, 1)',
   },
 };
 

@@ -7,6 +7,7 @@ import {
   Nav,
   NavItem,
   FooterContentWrapper,
+  FooterTagline,
   FooterRow,
   StyledParagraph,
   SocialMediaLinksWrapper,
@@ -32,6 +33,10 @@ export const Footer = () => {
     <FooterContainer>
       <GradientOverlay>
         <FooterContentWrapper>
+          <FooterTagline>
+            Thanks for stopping by. Let&apos;s build something that lasts.
+          </FooterTagline>
+
           <FooterRow>
             <Nav>
               {navItems.map(({ title, url }) => (

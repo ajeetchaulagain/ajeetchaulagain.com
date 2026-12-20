@@ -18,7 +18,7 @@ export const getStylesForButtonSize = (size: string) => {
       `;
     case 'large':
       return css`
-        ${px(4)}
+        ${px(6)}
         ${py(3)};
         font-size: ${({ theme }) => theme.fontSizes.medium};
       `;
@@ -28,6 +28,12 @@ export const getStylesForButtonSize = (size: string) => {
 export const BaseButtonStyles = css`
   display: inline-block;
   line-height: 1.5;
+  transition:
+    transform ${({ theme }) => theme.transitions.fast},
+    box-shadow ${({ theme }) => theme.transitions.fast},
+    background-color ${({ theme }) => theme.transitions.fast},
+    color ${({ theme }) => theme.transitions.fast},
+    border-color ${({ theme }) => theme.transitions.fast};
   &:hover {
     cursor: pointer;
     filter: contrast(120%);
@@ -47,7 +53,13 @@ export const getStylesForButtonColorAndVariant = (
         background-color: ${({ theme }) =>
           theme.buttonColors[color].background};
         color: ${({ theme }) => theme.buttonColors[color].text};
-        border-radius: ${({ theme }) => theme.borderRadius.base || '10px'};
+        border: 1px solid transparent;
+        border-radius: ${({ theme }) => theme.borderRadius.round};
+        box-shadow: ${({ theme }) => theme.shadows.card};
+        :hover {
+          transform: translateY(-2px);
+          box-shadow: ${({ theme }) => theme.shadows.cardHover};
+        }
       `;
 
     case 'text':
@@ -68,7 +80,13 @@ export const getStylesForButtonColorAndVariant = (
         border: ${({ theme }) =>
           `${theme.borders.thin} ${theme.buttonColors[color].background}`};
         color: ${({ theme }) => theme.buttonColors[color].background};
-        border-radius: ${({ theme }) => theme.borderRadius.base || '10px'};
+        border-radius: ${({ theme }) => theme.borderRadius.round};
+        :hover {
+          transform: translateY(-2px);
+          background-color: ${({ theme }) =>
+            theme.buttonColors[color].background};
+          color: ${({ theme }) => theme.buttonColors[color].text};
+        }
       `;
   }
 };

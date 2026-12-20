@@ -1,7 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
 import breakpoint from 'styled-components-breakpoint';
-import { mb } from 'styled-components-spacing';
 import { ProjectCard, ProjectCardProps } from '../project-card';
 
 type ProjectListProps = {
@@ -9,22 +8,15 @@ type ProjectListProps = {
 };
 
 const ProjectCardWrapper = styled.div`
-  ${breakpoint('md')`
-    width: 48.5%;
-    ${mb(5)};
-  `}
+  display: flex;
 `;
 
 const Container = styled.div`
-  ${breakpoint('xs', 'md')`
-    ${ProjectCardWrapper}:not(:last-child){
-      ${mb(5)};
-    }
-  `}
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
   ${breakpoint('md')`
-    display:flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   `}
 `;
 

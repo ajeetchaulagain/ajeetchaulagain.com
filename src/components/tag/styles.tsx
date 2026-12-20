@@ -4,7 +4,7 @@ import { px, py } from 'styled-components-spacing';
 
 export const Container = styled.span<{ type?: TagType; size?: TagSize }>`
   font-family: ${({ theme }) => theme.fonts.body};
-  border-radius: ${({ theme }) => theme.borderRadius.base};
+  border-radius: ${({ theme }) => theme.borderRadius.round};
   display: inline-block;
 
   ${({ type, theme }) => {
@@ -32,7 +32,7 @@ export const Container = styled.span<{ type?: TagType; size?: TagSize }>`
     }
     if (size === 'small') {
       return css`
-        ${px(2)};
+        ${px(3)};
         ${py(1)};
         font-size: ${theme.fontSizes.xsmall};
       `;

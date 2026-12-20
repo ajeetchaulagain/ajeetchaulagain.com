@@ -1,20 +1,14 @@
 import React from 'react';
-import styled from 'styled-components';
-import { mb } from 'styled-components-spacing';
 import {
   MasterLayout,
   ProjectList,
   SEO,
   ContentRenderer,
-  Heading,
+  SectionHeading,
   HeroBlank,
 } from 'components';
 import { useProjectList } from 'hooks';
 import { ProjectCardDecorator } from 'markdown-decorators';
-
-const StyledHeading = styled(Heading)`
-  ${mb(4)};
-`;
 
 const ProjectsPage = () => {
   const projectList = useProjectList();
@@ -25,7 +19,12 @@ const ProjectsPage = () => {
       <SEO title="Projects" description="List of projects" />
       <HeroBlank />
       <ContentRenderer>
-        <StyledHeading>Projects</StyledHeading>
+        <SectionHeading
+          level="h1"
+          eyebrow="Open source"
+          title="Projects"
+          description="Side projects and experiments, each with its source on GitHub."
+        />
         <ProjectList projects={projects} />
       </ContentRenderer>
     </MasterLayout>
