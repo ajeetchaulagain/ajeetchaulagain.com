@@ -24,12 +24,15 @@ export const SocialLinkItem = styled(Link)`
   gap: 0.75rem;
   padding: 0.6rem 1rem;
   border: 1px solid ${({ theme }) => theme.colors.cardBorder};
-  border-radius: ${({ theme }) => theme.borderRadius.base};
+  border-radius: ${({ theme }) => theme.borderRadius.round};
   font-family: ${({ theme }) => theme.fonts.body};
   font-size: ${({ theme }) => theme.fontSizes.small};
   color: ${({ theme }) => theme.colors.primaryText};
   width: fit-content;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
 
   svg {
     font-size: 1rem;
@@ -40,5 +43,6 @@ export const SocialLinkItem = styled(Link)`
   &:hover {
     border-color: ${({ theme }) => theme.colors.brandPrimary};
     color: ${({ theme }) => theme.colors.brandPrimary};
+    transform: translateY(-2px);
   }
 `;

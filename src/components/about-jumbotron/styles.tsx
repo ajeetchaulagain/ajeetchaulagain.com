@@ -18,12 +18,12 @@ export const Container = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  ${py(4)};
-  ${px(4)};
+  ${py(5)};
+  ${px(5)};
   ${mt(9)};
   ${mb(8)}
   background-color: ${({ theme }) => theme.colors.tertiaryBackground};
-  border-radius: ${({ theme }) => theme.borderRadius.base};
+  border-radius: ${({ theme }) => theme.borderRadius.medium};
   border: 1px solid ${({ theme }) => theme.colors.cardBorder};
   ${breakpoint('xs', 'md')`
      flex-direction:column;

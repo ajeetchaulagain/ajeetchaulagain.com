@@ -15,6 +15,8 @@ declare module 'styled-components' {
     lineHeights: Record<string, number>;
     borders: Record<string, string>;
     borderRadius: Record<string, string>;
+    shadows: Record<string, string>;
+    transitions: Record<string, string>;
     buttonColors: Record<string, any>;
   }
 }

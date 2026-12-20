@@ -2,19 +2,17 @@ import React from 'react';
 import { Paragraph } from '../paragraph/Paragraph';
 import { socialMediaLinks } from '../social-media-icons/socialMediaLinks';
 import { Container, SocialLinksList, SocialLinkItem } from './styles';
-import { Heading } from '../heading/Heading';
+import { SectionHeading } from '../section-heading/SectionHeading';
 import { ButtonLink } from '../button-link';
 
 export const GetInTouchSection = () => {
   return (
     <Container>
-      <Heading level="h2" size="xlarge" type="serif">
-        Get in touch
-      </Heading>
-      <Paragraph>
-        Follow along for updates, what I’m building, and new posts, or just say
-        hello — I’m always open to a good conversation about software.
-      </Paragraph>
+      <SectionHeading
+        eyebrow="Say hello"
+        title="Get in touch"
+        description="Follow along for updates, what I’m building, and new posts, or just say hello — I’m always open to a good conversation about software."
+      />
 
       <SocialLinksList>
         {socialMediaLinks.map(({ url, ariaLabel, IconComponent }) => (

@@ -13,6 +13,22 @@ export const HeaderWrapper = styled.header`
   z-index: 100;
 `;
 
+export const HeaderSurface = styled.div`
+  background-color: color-mix(
+    in srgb,
+    ${({ theme }) => theme.colors.heroBackground} 82%,
+    transparent
+  );
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid
+    color-mix(
+      in srgb,
+      ${({ theme }) => theme.colors.primaryText} 10%,
+      transparent
+    );
+`;
+
 export const HeaderContent = styled.div`
   display: flex;
   align-items: center;
@@ -99,17 +115,30 @@ export const NavItem = styled.li`
     font-size: ${({ theme }: { theme: DefaultTheme }) => theme.fontSizes.small};
   `};
 
-  & > a:hover {
-    color: ${({ theme }) => theme.colors.brandPrimary};
-  }
-
   & > a {
-    border-radius: 3px;
+    display: inline-block;
+    padding: 0.35rem 0.85rem;
+    border-radius: ${({ theme }) => theme.borderRadius.round};
+    ${breakpoint('xs', 'lg')`
+      padding: 0.3rem 0.55rem;
+    `};
+    transition:
+      background-color ${({ theme }) => theme.transitions.fast},
+      color ${({ theme }) => theme.transitions.fast};
+
+    &:hover {
+      background-color: color-mix(
+        in srgb,
+        ${({ theme }) => theme.colors.primaryText} 8%,
+        transparent
+      );
+    }
+
     &.activeNavItem {
+      background-color: ${({ theme }: { theme: DefaultTheme }) =>
+        theme.colors.primaryText};
       color: ${({ theme }: { theme: DefaultTheme }) =>
-        theme.colors.brandPrimary};
-      text-decoration: underline;
-      text-underline-offset: 0.3rem;
+        theme.colors.primaryBackground};
     }
   }
 `;
@@ -136,10 +165,7 @@ export const Nav = styled.ul`
   align-items: center;
   justify-content: center;
   ${NavItem}:not(:first-child) {
-    ${ml(4)};
-    ${breakpoint('xs', 'lg')`
-      ${ml(4)};
-    `};
+    ${ml(1)};
   }
 `;
 
@@ -150,7 +176,13 @@ export const ThemeToggleSwitchWrapper = styled.div`
 `;
 
 // Footer styles
-export const FooterContainer = styled.div`
+export const FooterContainer = styled.footer`
+  border-top: 1px solid
+    color-mix(
+      in srgb,
+      ${({ theme }) => theme.colors.primaryText} 10%,
+      transparent
+    );
   font-size: ${({ theme }) => theme.fontSizes.medium};
   font-family: ${({ theme }) => theme.fonts.secondaryHeading};
   font-weight: ${({ theme }) => theme.fontWeights[5]};
@@ -160,9 +192,10 @@ export const FooterContainer = styled.div`
 export const FooterContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
+  gap: 1.5rem;
   margin: 0 auto;
-  ${pt(8)};
-  ${pb(6)};
+  ${pt(9)};
+  ${pb(7)};
   ${px(4)};
 
   ${breakpoint('xl')`
@@ -174,14 +207,31 @@ export const FooterContentWrapper = styled.div`
   `};
 `;
 
+export const FooterTagline = styled.p`
+  font-family: ${({ theme }) => theme.fonts.primaryHeading};
+  font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+  font-weight: ${({ theme }) => theme.fontWeights[7]};
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  max-width: 34rem;
+  color: ${({ theme }) => theme.colors.primaryText};
+  ${mb(4)};
+`;
+
 export const FooterRow = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  ${mb(3)};
+  ${pb(5)};
+  border-bottom: 1px solid
+    color-mix(
+      in srgb,
+      ${({ theme }) => theme.colors.primaryText} 10%,
+      transparent
+    );
 
   ${Nav} {
-    gap: 1.2rem;
+    gap: 0.25rem;
     justify-content: flex-start;
 
     ${NavItem} {

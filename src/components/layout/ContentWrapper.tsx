@@ -35,6 +35,9 @@ export const Content = styled.div`
     padding: 6rem 9rem;
     border: ${({ theme }: { theme: DefaultTheme }) =>
       `${theme.borders.thin} ${theme.colors.primaryBorder}`};
+    border-radius: ${({ theme }: { theme: DefaultTheme }) =>
+      theme.borderRadius.large};
+    box-shadow: ${({ theme }: { theme: DefaultTheme }) => theme.shadows.card};
   `};
 
   ${breakpoint('xxl')`
